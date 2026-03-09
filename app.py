@@ -18,8 +18,7 @@ import sys
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
-import tkinter as tk
-from tkinter import filedialog
+
 
 from analyzer import FileAnalyzer
 from config import FLASK_DEBUG, FLASK_HOST, FLASK_PORT, SECRET_KEY
@@ -79,6 +78,8 @@ def index():
 @app.route("/api/browse", methods=["GET"])
 def api_browse():
     try:
+        import tkinter as tk
+        from tkinter import filedialog
         root = tk.Tk()
         root.withdraw()
         root.wm_attributes("-topmost", True)
@@ -87,8 +88,8 @@ def api_browse():
         if folder:
             return jsonify({"ok": True, "path": folder})
         return jsonify({"ok": False, "path": ""})
-    except Exception as exc:
-        return jsonify({"ok": False, "error": str(exc)}), 500
+    except Exception:
+        return jsonify({"ok": False, "error": "Browse is only available when running locally."})
 
 
 @app.route("/api/organize", methods=["POST"])
